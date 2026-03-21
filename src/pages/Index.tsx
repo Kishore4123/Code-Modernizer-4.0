@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Cpu, Zap, ArrowRight } from "lucide-react";
+import { Cpu, Zap, ArrowRight, Upload, FolderGit2 } from "lucide-react";
 import FileUpload, { type UploadedFile } from "@/components/FileUpload";
 import ResultsPanel, { type ConversionResult } from "@/components/ResultsPanel";
+import GitRepoInput from "@/components/GitRepoInput";
 import { parseCode, buildDependencyGraph, optimizeContext, type ParsedFile, type DependencyEdge } from "@/lib/codeParser";
 
 type TargetLanguage = "python" | "go";
@@ -219,6 +220,7 @@ export default function Index() {
   const [parsedFiles, setParsedFiles] = useState<ParsedFile[]>([]);
   const [dependencyEdges, setDependencyEdges] = useState<DependencyEdge[]>([]);
   const [step, setStep] = useState<"upload" | "results">("upload");
+  const [inputMode, setInputMode] = useState<"upload" | "git">("upload");
 
   const handleFilesProcessed = async (files: UploadedFile[]) => {
     setIsProcessing(true);
@@ -316,8 +318,36 @@ export default function Index() {
               </div>
             </div>
 
-            {/* File upload */}
-            <FileUpload onFilesProcessed={handleFilesProcessed} isProcessing={isProcessing} />
+            {/* Input mode tabs */}
+            <div className="flex bg-secondary/50 rounded-md border border-border p-0.5 max-w-xs mx-auto">
+              {([
+                { id: "upload" as const, label: "Upload Files", icon: Upload },
+                { id: "git" as const, label: "Git Repository", icon: FolderGit2 },
+              ]).map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => setInputMode(id)}
+                  className={`
+                    flex items-center gap-1.5 px-4 py-1.5 rounded text-sm font-medium flex-1 justify-center
+                    transition-all duration-150 active:scale-[0.97]
+                    ${inputMode === id
+                      ? "bg-card text-foreground shadow-sm border border-border"
+                      : "text-muted-foreground hover:text-foreground"
+                    }
+                  `}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {/* File upload or Git input */}
+            {inputMode === "upload" ? (
+              <FileUpload onFilesProcessed={handleFilesProcessed} isProcessing={isProcessing} />
+            ) : (
+              <GitRepoInput onFilesProcessed={handleFilesProcessed} isProcessing={isProcessing} />
+            )}
 
             {/* Pipeline info */}
             <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-4">
