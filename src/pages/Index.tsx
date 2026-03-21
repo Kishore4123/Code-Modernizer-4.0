@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cpu, Zap, ArrowRight } from "lucide-react";
+import { Cpu, Zap, ArrowRight, Upload, FolderGit2 } from "lucide-react";
 import FileUpload, { type UploadedFile } from "@/components/FileUpload";
 import ResultsPanel, { type ConversionResult } from "@/components/ResultsPanel";
 import { parseCode, buildDependencyGraph, optimizeContext, type ParsedFile, type DependencyEdge } from "@/lib/codeParser";
