@@ -220,6 +220,7 @@ export default function Index() {
   const [parsedFiles, setParsedFiles] = useState<ParsedFile[]>([]);
   const [dependencyEdges, setDependencyEdges] = useState<DependencyEdge[]>([]);
   const [step, setStep] = useState<"upload" | "results">("upload");
+  const [inputMode, setInputMode] = useState<"upload" | "git">("upload");
 
   const handleFilesProcessed = async (files: UploadedFile[]) => {
     setIsProcessing(true);
